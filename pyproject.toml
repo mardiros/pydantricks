@@ -24,7 +24,11 @@ dependencies = ["faker>=40.0.0", "pydantic>=2.5.0,<3"]
 
 
 [dependency-groups]
-dev = ["mypy>=1.4.0,<2", "pytest>=8,<9", "pytest-cov>=6.0.0,<7"]
+dev = [
+    "pytest >=9,<10",
+    "pytest-cov >=6.0.0,<7",
+    "ty >=1.5.0,<2",
+]
 docs = [
     "sphinx>=7.0.0",
     "sphinx-autodoc2 >=0.5.0,<1",

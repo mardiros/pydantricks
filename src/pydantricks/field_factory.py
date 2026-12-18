@@ -6,7 +6,7 @@ import inspect
 import random
 from collections.abc import Callable
 from types import UnionType
-from typing import Any, Generic, TypeGuard, TypeVar, cast, get_args
+from typing import Any, Generic, Literal, TypeGuard, TypeVar, cast, get_args
 
 from faker import Faker
 
@@ -43,7 +43,13 @@ class GenericFakerFieldFactory(Generic[F, K]):
         return self.faker
 
     def choice(
-        self, factory: type[F] | Callable[..., F] | UnionType | ModelFactory[T] | str
+        self,
+        factory: type[F]
+        | Callable[..., F]
+        | UnionType
+        | ModelFactory[T]
+        | str
+        | Literal[Any],  # type: ignore
     ) -> Callable[[], F]:
         """Factory for composed types such as union, enum, literal and Model factory."""
         if is_literal(factory):
@@ -63,7 +69,7 @@ class GenericFakerFieldFactory(Generic[F, K]):
             return lambda: random.choice(enum_choices)
 
         if callable(factory):
-            return factory
+            return cast(Callable[[], F], factory)
 
         if is_sequence(factory):
             return lambda: random.choice(factory)

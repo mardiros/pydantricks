@@ -37,7 +37,7 @@ jobs:
 
       - name: Check types
         run: |
-          uv run mypy src/pydantricks/
+          uv run ty check src/ tests/
 
       - name: Run tests
         # https://github.com/pytest-dev/pytest-cov/issues/510
